@@ -172,8 +172,9 @@ run "secret_version_follows_value_version" {
     secret_values = { "api-key" = "not-a-real-secret" }
   }
 
+  # A number before Google provider 8, a string from 8 on: compared as text.
   assert {
-    condition     = google_secret_manager_secret_version.secret_version["api-key"].secret_data_wo_version == 3
+    condition     = tostring(google_secret_manager_secret_version.secret_version["api-key"].secret_data_wo_version) == "3"
     error_message = "The version resource follows value_version, which is what makes Terraform write a new value."
   }
 }
