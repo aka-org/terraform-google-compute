@@ -1,7 +1,10 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## 0.6.0
+### CHANGED
+- The Google provider constraint allows the 8 major, `>= 6.23, < 9` (was `< 8`); validated on 6.23.0 and 8.12.0. A caller on 7.x plans the same resources with the same values.
+- `secret_data_wo_version` is a string from Google provider 8 on: `value_version` stays a number and is converted, so callers change nothing. Keep it at 1 or more: provider 8 reads 0 as unset.
 ### ADDED
 - Tests (`tests/`, `terraform test`) that plan and apply the module against mocked providers; CI runs them on the lowest and newest supported Google provider.
 - CI also runs weekly, and lints with TFLint's Google ruleset.

@@ -16,7 +16,7 @@ This module provisions Google Compute Engine (GCE) instances and related resourc
 
 ## Requirements
 - Terraform: >= 1.11.4
-- Provider: hashicorp/google >= 6.23, < 8 (checked on 6.23.0 and the latest 7.x; 6.23.0 is the first release with write-only secret values)
+- Provider: hashicorp/google >= 6.23, < 9 (checked on 6.23.0 and the latest 8.x; 6.23.0 is the first release with write-only secret values)
 - Prerequisites:
   - A GCP project must already exist.
   - Required APIs must be enabled (Compute Engine API at minimum).
